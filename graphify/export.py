@@ -11,6 +11,14 @@ from networkx.readwrite import json_graph
 from graphify.security import sanitize_label
 from graphify.analyze import _node_community_map
 
+# vis-network library - inlined for offline support
+_VIS_NETWORK_JS = (Path(__file__).parent / "vis-network.min.js").read_text(encoding="utf-8")
+
+
+def _get_vis_network_js() -> str:
+    """Return inlined vis-network.min.js for offline HTML generation."""
+    return f"<script>{_VIS_NETWORK_JS}</script>"
+
 COMMUNITY_COLORS = [
     "#4E79A7", "#F28E2B", "#E15759", "#76B7B2", "#59A14F",
     "#EDC948", "#B07AA1", "#FF9DA7", "#9C755F", "#BAB0AC",
@@ -408,7 +416,7 @@ def to_html(
 <head>
 <meta charset="UTF-8">
 <title>graphify - {title}</title>
-<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+{_get_vis_network_js()}
 {_html_styles()}
 </head>
 <body>
